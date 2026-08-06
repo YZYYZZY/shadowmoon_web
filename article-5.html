@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>从单体到微前端：架构演进的血与泪</title>
+  <style>body{font-family:Arial,serif;color:#111;padding:24px;max-width:900px;margin:0 auto;background:#fff}a{color:#0066cc} .meta{color:#666;margin-bottom:16px}</style>
+</head>
+<body>
+  <p><a href="home.html">← 返回首页</a></p>
+  <h1>从单体到微前端：架构演进的血与泪</h1>
+  <div class="meta">📅 2023年12月18日 · 阅读时间 18 分钟 · Shadowmoon Architecture</div>
+  <div class="article-body">
+    <p>当我们的主产品代码量突破 12 万行、构建时间超过 8 分钟、发布周期拉长到两周一次时，我们意识到：单体架构已经到了极限。本文记录了将巨型应用拆分为 6 个微前端模块的全过程。</p>
+    <h3>为什么选择微前端</h3>
+    <p>团队规模从 3 人增长到 15 人后，单体仓库的冲突频率呈指数级上升。每天 merge 冲突消耗的工程时间超过 4 小时。更严重的是，一个模块的线上故障会导致整个应用不可用——业务隔离的需求变得迫切。</p>
+    <blockquote>"微前端不是银弹，但当你的团队规模超过 Conway 定律的临界点时，它是唯一合理的出路。"</blockquote>
+    <h3>拆分策略：按业务域而非技术层</h3>
+    <p>我们最终选择按业务域拆分为 6 个独立模块：用户中心、商品系统、交易引擎、支付网关、运营后台、数据中心。每个模块拥有独立仓库、独立部署流水线和独立的技术选型权。</p>
+    <h3>结语</h3>
+    <p>关键决策点包括团队边界、接口合约与运行时隔离。微前端带来了部署与组织上的灵活性，但也引入了复杂度与跨模块协作成本，需要在工程上和管理上共同推进。</p>
+  </div>
+</body>
+</html>

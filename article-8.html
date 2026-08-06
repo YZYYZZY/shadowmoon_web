@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WebGPU 入门：下一代图形 API 实战</title>
+  <style>body{font-family:Arial,serif;color:#111;padding:24px;max-width:900px;margin:0 auto;background:#fff}a{color:#0066cc} .meta{color:#666;margin-bottom:16px}</style>
+</head>
+<body>
+  <p><a href="home.html">← 返回首页</a></p>
+  <h1>WebGPU 入门：下一代图形 API 实战</h1>
+  <div class="meta">📅 2023年9月5日 · 阅读时间 20 分钟 · Shadowmoon Engineering</div>
+  <div class="article-body">
+    <p>WebGPU 是继 WebGL 之后浏览器图形 API 的最大升级。它带来了计算着色器、现代 GPU 特性支持和更低的 CPU 开销。本文通过实现一个百万级粒子系统，带你上手 WebGPU 开发。</p>
+    <h3>WebGPU vs WebGL</h3>
+    <p>WebGL 基于已有 15 年历史的 OpenGL ES 2.0/3.0 API，而 WebGPU 映射到现代图形 API（Vulkan/Metal/D3D12）。核心差异包括：显式资源管理、命令缓冲录制、计算着色器原生支持。</p>
+    <h3>初始化与设备获取</h3>
+    <p>WebGPU 的入口是 <code>navigator.gpu.requestAdapter()</code> + <code>adapter.requestDevice()</code>。与 WebGL 的 <code>getContext('webgl')</code> 不同，WebGPU 将适配器选择和设备创建分离，允许更精细的能力查询。</p>
+    <h3>百万粒子系统设计</h3>
+    <p>我们的粒子系统完全在 GPU 上运行，CPU 只负责初始化和参数设置。核心架构分三个阶段：初始化、更新、渲染，全部在 GPU 上完成以保证性能。</p>
+  </div>
+</body>
+</html>

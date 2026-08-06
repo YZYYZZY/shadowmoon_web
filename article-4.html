@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Canvas 星空动画性能优化指南</title>
+  <style>body{font-family:Arial,serif;color:#111;padding:24px;max-width:900px;margin:0 auto;background:#fff}a{color:#0066cc} .meta{color:#666;margin-bottom:16px}</style>
+</head>
+<body>
+  <p><a href="home.html">← 返回首页</a></p>
+  <h1>Canvas 星空动画性能优化指南</h1>
+  <div class="meta">📅 2024年1月25日 · 阅读时间 15 分钟 · Shadowmoon Engineering</div>
+  <div class="article-body">
+    <p>在 Shadowmoon 官网中，我们实现了一个包含 300+ 星星、银河光带和鼠标粒子的 Canvas 动画系统，在主流设备上保持 60fps。本文分享我们在性能优化过程中的关键策略。</p>
+    <h3>性能瓶颈分析</h3>
+    <p>Canvas 动画的性能瓶颈通常出现在三个环节：绘制调用次数、像素填充率和垃圾回收频率。通过 Chrome DevTools 的 Performance 面板，我们定位到 <code>arc()</code> 调用是最大开销源。</p>
+    <h3>优化策略一：小星星用 fillRect 替代 arc</h3>
+    <p>对于尺寸小于 1.5px 的星星，使用 <code>fillRect</code> 绘制方形比 <code>arc</code> 绘制圆形快 3-5 倍。在 300 颗星星的规模下，这一优化将帧时间从 18ms 降至 6ms。</p>
+    <h3>优化策略二：离屏 Canvas 预渲染</h3>
+    <p>对于静态背景元素（如银河光带），我们使用离屏 Canvas 预渲染，每帧只需 <code>drawImage</code> 即可，避免重复计算渐变和路径。</p>
+    <h3>优化策略三：分层渲染</h3>
+    <p>将不同更新频率的元素分到不同 Canvas 层：背景星每 3 帧更新一次，鼠标粒子每帧更新。这样在视觉无损的前提下减少 40% 的绘制工作量。</p>
+    <h3>结语</h3>
+    <p>性能优化是数据驱动的工作——先度量，再优化，再验证。任何"我觉得这样更快"的直觉都应该被 Profile 数据替代。</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin 管理</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;padding:24px;background:#f7f7f7} .top{display:flex;justify-content:space-between;align-items:center} .card{background:#fff;padding:16px;border-radius:8px;margin-top:16px} input,textarea{width:100%;padding:8px;margin:6px 0;border:1px solid #ccc;border-radius:4px} button{padding:8px 12px;background:#0066cc;color:#fff;border:none;border-radius:4px;cursor:pointer} .list-item{border-bottom:1px solid #eee;padding:8px 0;display:flex;justify-content:space-between;align-items:center}</style>
+</head>
+<body>
+  <div class="top">
+    <h2>页面管理</h2>
+    <div>
+      <button id="logout">登出</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>新增页面</h3>
+    <input id="title" placeholder="标题" />
+    <input id="path" placeholder="文件名，例如 article-9.html" />
+    <textarea id="content" placeholder="HTML 内容" rows="6"></textarea>
+    <button id="addBtn">新增并写入文件</button>
+    <div id="addMsg" style="color:#f66;margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h3>已发布页面</h3>
+    <div id="pagesList"></div>
+  </div>
+
+<script>
+async function fetchPages(){
+  const res = await fetch('/api/pages');
+  if(!res.ok){ location.href='/admin/login.html'; return }
+  const pages = await res.json();
+  const container = document.getElementById('pagesList');
+  container.innerHTML = '';
+  pages.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='list-item';
+    div.innerHTML = `<div><strong>${p.title}</strong><div style="color:#666">${p.path}</div></div><div><button onclick="edit('${p.id}')">编辑</button> <button onclick="del('${p.id}')">删除</button></div>`;
+    container.appendChild(div);
+  });
+}
+
+async function addPage(){
+  const title = document.getElementById('title').value;
+  const path = document.getElementById('path').value;
+  const content = document.getElementById('content').value;
+  if(!title||!path){ document.getElementById('addMsg').innerText='标题和文件名必填'; return }
+  const res = await fetch('/api/pages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,path,content})});
+  if(res.ok){ document.getElementById('addMsg').innerText='已新增'; fetchPages(); writeFile(path,content); }
+  else document.getElementById('addMsg').innerText='失败';
+}
+
+async function writeFile(path,content){
+  // 简单方式：调用后端写文件接口
+  await fetch('/api/write-file', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path,content})});
+}
+
+async function del(id){
+  if(!confirm('确认删除？')) return;
+  await fetch('/api/pages/'+id,{method:'DELETE'});
+  fetchPages();
+}
+
+async function edit(id){
+  const res = await fetch('/api/pages');
+  const pages = await res.json();
+  const p = pages.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('title').value=p.title;
+  document.getElementById('path').value=p.path;
+  document.getElementById('content').value=p.content||'';
+}
+
+document.getElementById('addBtn').addEventListener('click',addPage);
+document.getElementById('logout').addEventListener('click',async ()=>{await fetch('/api/logout',{method:'POST'});location.href='/admin/login.html'});
+
+fetchPages();
+</script>
+</body>
+</html>
