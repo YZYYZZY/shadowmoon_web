@@ -4,9 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>WebGPU 入门：下一代图形 API 实战</title>
-  <style>body{font-family:Arial,serif;color:#111;padding:24px;max-width:900px;margin:0 auto;background:#fff}a{color:#0066cc} .meta{color:#666;margin-bottom:16px}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared-style.css">
+  <style>.article-wrapper{font-family:'Playfair Display',serif;color:#fff;padding:48px 24px;max-width:900px;margin:0 auto;background:transparent} a{color:#D4AF37}</style>
 </head>
 <body>
+  <canvas id="starCanvas"></canvas>
+  <div class="background-layer"></div>
+  <div class="content-layer">
+  <div class="article-wrapper">
   <p><a href="home.html">← 返回首页</a></p>
   <h1>WebGPU 入门：下一代图形 API 实战</h1>
   <div class="meta">📅 2023年9月5日 · 阅读时间 20 分钟 · Shadowmoon Engineering</div>
@@ -19,5 +25,7 @@
     <h3>百万粒子系统设计</h3>
     <p>我们的粒子系统完全在 GPU 上运行，CPU 只负责初始化和参数设置。核心架构分三个阶段：初始化、更新、渲染，全部在 GPU 上完成以保证性能。</p>
   </div>
+  </div>
+  <script src="shared-bg.js" defer></script>
 </body>
 </html>

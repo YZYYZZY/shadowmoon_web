@@ -1,0 +1,9 @@
+/* 共享背景样式 - 从 shadowmoon.html 抽取 */
+html,body{height:100%;margin:0;padding:0;background:#000;color:#fff}
+.background-layer{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.content-layer{position:relative;z-index:10}
+/* 文章内容器样式 */
+.article-wrapper{font-family:'Playfair Display', serif; color:#fff; padding:48px 24px; max-width:900px; margin:0 auto; background:transparent}
+.article-wrapper h1{color:#fff}
+.article-wrapper a{color:#D4AF37}

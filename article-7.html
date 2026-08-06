@@ -4,9 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>设计系统的最后一公里：Token 自动化</title>
-  <style>body{font-family:Arial,serif;color:#111;padding:24px;max-width:900px;margin:0 auto;background:#fff}a{color:#0066cc} .meta{color:#666;margin-bottom:16px}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared-style.css">
+  <style>.article-wrapper{font-family:'Playfair Display',serif;color:#fff;padding:48px 24px;max-width:900px;margin:0 auto;background:transparent} a{color:#D4AF37}</style>
 </head>
 <body>
+  <canvas id="starCanvas"></canvas>
+  <div class="background-layer"></div>
+  <div class="content-layer">
+  <div class="article-wrapper">
   <p><a href="home.html">← 返回首页</a></p>
   <h1>设计系统的最后一公里：Token 自动化</h1>
   <div class="meta">4C5 2023年10月12日 · 阅读时间 11 分钟 · Shadowmoon Design</div>
@@ -18,5 +24,7 @@
     <h3>技术方案</h3>
     <p>我们构建了一条四环节的自动化管道：Figma Tokens 插件、GitHub Webhook、Style Dictionary、自动 PR。管道上线后，设计变更到生产环境的延迟从平均 3 天缩短到 15 分钟。</p>
   </div>
+  </div>
+  <script src="shared-bg.js" defer></script>
 </body>
 </html>

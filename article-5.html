@@ -4,9 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>从单体到微前端：架构演进的血与泪</title>
-  <style>body{font-family:Arial,serif;color:#111;padding:24px;max-width:900px;margin:0 auto;background:#fff}a{color:#0066cc} .meta{color:#666;margin-bottom:16px}</style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared-style.css">
+  <style>.article-wrapper{font-family:'Playfair Display',serif;color:#fff;padding:48px 24px;max-width:900px;margin:0 auto;background:transparent} a{color:#D4AF37}</style>
 </head>
 <body>
+  <canvas id="starCanvas"></canvas>
+  <div class="background-layer"></div>
+  <div class="content-layer">
+  <div class="article-wrapper">
   <p><a href="home.html">← 返回首页</a></p>
   <h1>从单体到微前端：架构演进的血与泪</h1>
   <div class="meta">📅 2023年12月18日 · 阅读时间 18 分钟 · Shadowmoon Architecture</div>
@@ -20,5 +26,7 @@
     <h3>结语</h3>
     <p>关键决策点包括团队边界、接口合约与运行时隔离。微前端带来了部署与组织上的灵活性，但也引入了复杂度与跨模块协作成本，需要在工程上和管理上共同推进。</p>
   </div>
+  </div>
+  <script src="shared-bg.js" defer></script>
 </body>
 </html>
