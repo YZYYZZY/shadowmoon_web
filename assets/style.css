@@ -1,0 +1,304 @@
+/* Shadowmoon Studio · shadowmoon.studio
+ *
+ * 只做一件事的官网：让人看懂我们做了什么，然后能下载。
+ * 不要星空、不要视差、不要滚动动画——产品本身是克制的，官网也该是。
+ */
+
+:root {
+  --bg: #09090b;
+  --bg-deep: #050505;
+  --surface: #0d0d0f;
+  --surface-2: #131315;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --fg: #e8e4da;
+  --fg-2: rgba(232, 228, 218, 0.62);
+  --fg-3: rgba(232, 228, 218, 0.34);
+  --gold: #f3c34a;
+  --gold-deep: #b9832a;
+  --gold-line: rgba(243, 195, 74, 0.34);
+  --gold-ghost: rgba(243, 195, 74, 0.09);
+  --r: 6px;
+  --font-serif: "Playfair Display", "Songti SC", serif;
+  --font-sans: "MiSans", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.mono { font-family: var(--font-mono); }
+
+/* ============ 顶栏 ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 56px;
+  padding: 0 clamp(20px, 5vw, 64px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(9, 9, 11, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.nav .brand svg { width: 18px; height: 18px; }
+
+.nav .links {
+  display: flex;
+  gap: 22px;
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--fg-2);
+}
+
+.nav .links a { transition: color 0.15s var(--ease); }
+.nav .links a:hover { color: var(--fg); }
+
+/* ============ 首屏 ============ */
+.hero {
+  padding: clamp(72px, 14vh, 140px) clamp(20px, 5vw, 64px) clamp(56px, 9vh, 96px);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.hero .kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold-deep);
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hero .sub {
+  margin-top: 20px;
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--fg-2);
+  max-width: 560px;
+}
+
+.hero .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  font-size: 13px;
+  color: var(--fg);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+
+.btn:hover { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.03); }
+
+.btn.primary {
+  border-color: var(--gold-line);
+  color: var(--gold);
+}
+
+.btn.primary:hover { background: var(--gold-ghost); border-color: var(--gold-deep); }
+
+/* ============ 区块 ============ */
+.section {
+  padding: clamp(56px, 9vh, 96px) clamp(20px, 5vw, 64px);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.section-head .n {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-3);
+}
+
+.section-head .more {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+/* ============ 应用网格 ============ */
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--surface);
+  transition: background 0.16s var(--ease);
+}
+
+.app:hover { background: var(--surface-2); }
+
+.app .ic {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.app .ic svg { width: 100%; height: 100%; display: block; }
+
+.app .txt { min-width: 0; }
+
+.app .t {
+  font-size: 13.5px;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.app .t .v {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fg-3);
+}
+
+.app .d {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--fg-3);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ============ 铁律 ============ */
+.rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+.rule .num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gold-deep);
+  letter-spacing: 0.12em;
+}
+
+.rule h3 {
+  margin: 8px 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.rule p {
+  font-size: 13px;
+  color: var(--fg-2);
+  line-height: 1.75;
+}
+
+/* ============ 下载 ============ */
+.dl {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.dl .txt { flex: 1; min-width: 0; }
+.dl .txt h3 { font-size: 15px; font-weight: 500; }
+.dl .txt p { margin-top: 4px; font-size: 12.5px; color: var(--fg-3); }
+
+/* ============ 页脚 ============ */
+.foot {
+  margin-top: 40px;
+  padding: 32px clamp(20px, 5vw, 64px) 44px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--fg-3);
+}
+
+.foot .links { display: flex; gap: 18px; }
+.foot .links a:hover { color: var(--fg-2); }
+.foot .spacer { flex: 1; }
+
+/* ============ 响应式 ============ */
+@media (max-width: 640px) {
+  .nav { gap: 16px; height: 52px; }
+  .nav .links { gap: 14px; font-size: 12px; }
+  .apps { grid-template-columns: 1fr; }
+  .dl { flex-direction: column; align-items: flex-start; }
+}
