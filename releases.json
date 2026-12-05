@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:30:00Z",
+  "generatedAt": "2026-12-05T18:50:00Z",
   "apps": {
     "hub": {
       "name": "Hub",
@@ -219,11 +219,11 @@
       "version": "0.1.0",
       "repo": "ShadowmoonNote",
       "releasesUrl": "https://github.com/YZYYZZY/ShadowmoonNote/releases",
-      "published": false,
-      "download": "",
-      "size": 0,
-      "notes": "",
-      "publishedAt": ""
+      "published": true,
+      "download": "https://github.com/YZYYZZY/ShadowmoonNote/releases/download/v0.1.0/Shadowmoon-Note_0.1.0_x64-setup.exe",
+      "size": 6021730,
+      "notes": "首个版本。自动保存、文件名安全校验、断电保护。",
+      "publishedAt": "2026-12-05"
     }
   }
 }
