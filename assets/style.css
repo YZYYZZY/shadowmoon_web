@@ -416,3 +416,27 @@ a { color: inherit; text-decoration: none; }
 }
 
 .prose th { color: var(--fg-3); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; }
+
+
+/* 未发布的卡片：不装死，用低对比度表明状态 */
+.app.pending { background: var(--surface); }
+
+.app.pending .ic { opacity: 0.42; }
+
+.app.pending .t { color: var(--fg-2); }
+
+.app.pending .t .v {
+  color: var(--fg-3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0 4px;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+.apps-hint {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--fg-3);
+  line-height: 1.7;
+}
