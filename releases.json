@@ -135,11 +135,11 @@
       "version": "0.1.0",
       "repo": "ShadowmoonNode",
       "releasesUrl": "https://github.com/YZYYZZY/ShadowmoonNode/releases",
-      "published": false,
-      "download": "",
-      "size": 0,
-      "notes": "",
-      "publishedAt": ""
+      "published": true,
+      "download": "https://github.com/YZYYZZY/ShadowmoonNode/releases/download/v0.1.0/Shadowmoon-Node_0.1.0_x64-setup.exe",
+      "size": 5982393,
+      "notes": "**看节点在不在线，一眼看清。**现在加了带宽测试。",
+      "publishedAt": "2026-12-05"
     },
     "tools": {
       "name": "Tools",
