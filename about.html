@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 · Shadowmoon</title>
+<meta name="description" content="Shadowmoon 是一个很小的工作室，做十六个只做一件事的工具。">
+<link rel="icon" href="assets/icons/hub.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="/">
+    <img src="assets/icons/hub.svg" alt="" width="18" height="18">
+    <span>Shadowmoon</span>
+  </a>
+  <div class="links">
+    <a href="index.html#apps">应用</a>
+    <a href="/about">关于</a>
+    <a href="https://github.com/YZYYZZY" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<div class="page-head">
+  <h1>关于</h1>
+  <div class="meta">SHADOWMOON STUDIO</div>
+</div>
+
+<article class="prose">
+
+  <h2>一个很小的工作室</h2>
+  <p>
+    Shadowmoon（影月）不是公司，没有团队，没有融资。
+    一个人，一套设计语言，十六个正在长出来的小工具。
+  </p>
+
+  <h2>为什么做这些</h2>
+  <p>因为现在的工具软件大多不把用户当回事。</p>
+  <ul>
+    <li>装一个解压软件，桌面上多了三个图标、一个浏览器主页被改了、一个"猜你喜欢"的弹窗每天出现。</li>
+    <li>用一次图片查看器，后台常驻、开机自启、偷偷上传。</li>
+    <li>明明只想看个 PDF，它想让你注册账号、开通会员、绑定手机。</li>
+  </ul>
+  <p>
+    我们想要的东西很简单：<strong>打开就能用，用完就能关，不需要注册，不会自己冒出来。</strong>
+  </p>
+
+  <h2>三条原则</h2>
+
+  <h3>一 · 散是满天星，聚是一个整体</h3>
+  <p>
+    每个应用都能单独用。卸掉其它十五个，剩下的这个仍然完整。
+    它们之间可以有协作（共享偏好、互相唤起），但<strong>协作永远是加成，不是前提</strong>。
+  </p>
+  <p>
+    这条原则的另一个意思是：任何一个应用坏掉，不会牵连别的。
+    你不需要为了用一个记事本，先装一个"平台"。
+  </p>
+
+  <h3>二 · 金色只做焦点</h3>
+  <p>
+    界面上大面积是黑白灰，金色只出现在"这里该点"的地方。
+    它不是装饰，是路标——你扫一眼就知道下一步在哪。
+  </p>
+  <p>
+    代价是界面看起来"素"。但我们认为，工具应该安静，不该抢你的注意力。
+  </p>
+
+  <h3>三 · 文件永远是你的</h3>
+  <p>
+    笔记是普通的 <code>.md</code>，配置是普通的 <code>.json</code>，照片还在你原来的文件夹里。
+    我们不建数据库，不锁格式，不做"导入导出"才给你的假自由。
+  </p>
+  <div class="note">
+    所以你能用记事本打开我们的笔记，能把它丢进任何网盘，能换一个编辑器继续写。
+    <br>如果哪天我们消失了，你的文件一个字都不会少。
+  </div>
+
+  <h2>技术上的一些选择</h2>
+  <table>
+    <tr><th>选择</th><th>为什么</th></tr>
+    <tr><td>Tauri 而不是 Electron</td><td>安装包小一个数量级，内存占用低，用系统的 WebView 而不是塞一个浏览器内核</td></tr>
+    <tr><td>Rust 处理后端</td><td>文件操作要快、要稳，不能崩</td></tr>
+    <tr><td>本地优先</td><td>断网、服务器挂了、我们不在了，功能照常</td></tr>
+    <tr><td>零依赖的小工具</td><td>每个应用尽量不带无关的库，减小体积和攻击面</td></tr>
+  </table>
+
+  <h2>现在是什么状态</h2>
+  <p>
+    十六个应用都在 <code>0.x</code> 版本，意思是<strong>能用，但还会变</strong>。
+    接口可能改，界面可能调，数据格式尽量不动。
+  </p>
+  <p>
+    目前只有 Windows 版。其它平台没有明确时间表——做不好就不放出来。
+  </p>
+
+  <h2>联系</h2>
+  <p>
+    问题、建议、bug：<a href="mailto:hi@shadowmoon.studio">hi@shadowmoon.studio</a><br>
+    代码和 issue：<a href="https://github.com/YZYYZZY" target="_blank" rel="noopener">github.com/YZYYZZY</a>
+  </p>
+
+</article>
+
+<footer class="foot">
+  <span>© 2026 Shadowmoon Studio</span>
+  <span class="spacer"></span>
+  <div class="links">
+    <a href="/about">关于</a>
+    <a href="/privacy">隐私</a>
+    <a href="/terms">条款</a>
+    <a href="https://github.com/YZYYZZY" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>

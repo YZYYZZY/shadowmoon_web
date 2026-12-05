@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私 · Shadowmoon</title>
+<meta name="description" content="Shadowmoon 收什么数据、有什么用、怎么删。">
+<link rel="icon" href="assets/icons/hub.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="/">
+    <img src="assets/icons/hub.svg" alt="" width="18" height="18">
+    <span>Shadowmoon</span>
+  </a>
+  <div class="links">
+    <a href="index.html#apps">应用</a>
+    <a href="/about">关于</a>
+    <a href="https://github.com/YZYYZZY" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</nav>
+
+<div class="page-head">
+  <h1>隐私</h1>
+  <div class="meta">最后更新 · 2026-12-05</div>
+</div>
+
+<article class="prose">
+
+  <h2>一句话版本</h2>
+  <p>
+    我们不收集你的文件、不追踪你在应用里的行为、不用 Cookie。
+    <strong>我们唯一会保存的，是你主动填写的邮箱，和一个系统生成的 UID。</strong>
+  </p>
+
+  <h2>我们收什么</h2>
+  <table>
+    <tr><th>数据</th><th>什么时候收</th><th>用来做什么</th></tr>
+    <tr><td>邮箱地址</td><td>你注册账号或订阅通知时</td><td>发登录验证码、发通知（比如活动开启）</td></tr>
+    <tr><td>UID（如 <code>7K3M-9QX2</code>）</td><td>注册时系统生成</td><td>作为你的唯一标识，让不同设备登录后是同一个你</td></tr>
+    <tr><td>注册时间</td><td>自动</td><td>判断账号状态</td></tr>
+  </table>
+  <p>就这些。没有昵称、没有头像、没有手机号、没有生日、没有 IP 地址。</p>
+
+  <h2>我们不收什么</h2>
+  <ul>
+    <li><strong>你的笔记、待办、照片、配置</strong> —— 全部存在你自己的电脑上，不上传。</li>
+    <li><strong>你在哪个应用里待了多久、点了哪些按钮</strong> —— 没有埋点，没有统计 SDK。</li>
+    <li><strong>你的设备信息、位置、通讯录</strong> —— 不申请这些权限。</li>
+  </ul>
+
+  <h2>数据存在哪</h2>
+
+  <h3>本地的部分（你自己保管）</h3>
+  <ul>
+    <li>笔记 → <code>文档\Shadowmoon Note\</code> 里的普通 <code>.md</code> 文件</li>
+    <li>待办、配置 → 各应用自己的数据目录里的 <code>.json</code></li>
+    <li>登录状态 → <code>%LOCALAPPDATA%\Shadowmoon\</code> 里的一份缓存</li>
+  </ul>
+  <p>这些文件你随时能打开、能备份、能删。删了就等于注销。</p>
+
+  <h3>服务器的部分（我们保管）</h3>
+  <p>
+    只有<strong>邮箱、UID、注册时间</strong>三样，存在 Cloudflare 的数据库里。
+    没有密码——我们用邮箱验证码登录，不保存任何凭据。
+  </p>
+
+  <h2>文件同步</h2>
+  <p>
+    Shadowmoon 的同步功能<strong>不经过我们的服务器</strong>。
+    你填写的是自己的 OpenList / AList 地址，文件在你的服务器和你电脑之间直接传输。
+    我们既看不到地址，也看不到内容——这些配置只存在你的本地。
+  </p>
+
+  <h2>我们不会做的事</h2>
+  <ul>
+    <li>不会把邮箱卖给、换给、送给任何人</li>
+    <li>不会用第三方统计工具（Google Analytics、百度统计之类，一个都没有）</li>
+    <li>不会用 Cookie 或类似技术追踪你</li>
+    <li>不会在应用里推送广告</li>
+  </ul>
+
+  <h2>邮件</h2>
+  <p>
+    我们会用你的邮箱发两类邮件：<strong>登录验证码</strong>（你主动请求才发）
+    和<strong>通知</strong>（你同意订阅才会发）。
+  </p>
+  <p>
+    每封通知邮件里都有退订链接，点一下就不再发。你也可以直接发邮件给我们要求退订。
+  </p>
+
+  <h2>怎么删掉你的数据</h2>
+  <p>发一封邮件到 <a href="mailto:hi@shadowmoon.studio">hi@shadowmoon.studio</a>，说明你要注销。我们会：</p>
+  <ol>
+    <li>删除服务器上的邮箱、UID 和注册时间（一行记录）</li>
+    <li>回复确认</li>
+  </ol>
+  <p>
+    <strong>通常在 7 天内完成。</strong>
+    注销后你本地的数据不受影响——那些文件本来就在你自己电脑上。
+  </p>
+
+  <h2>未成年人</h2>
+  <p>
+    如果你未满 14 岁，请在监护人同意后再注册。我们不会刻意收集未成年人的信息，
+    也不会针对未成年人做任何推送。
+  </p>
+
+  <h2>政策变更</h2>
+  <p>
+    如果这份政策有实质变化，我们会在官网上标注新的更新日期，
+    并对已注册用户发一封邮件说明改了什么。
+  </p>
+
+  <h2>联系</h2>
+  <p>
+    关于隐私的任何问题：<a href="mailto:hi@shadowmoon.studio">hi@shadowmoon.studio</a>
+  </p>
+
+</article>
+
+<footer class="foot">
+  <span>© 2026 Shadowmoon Studio</span>
+  <span class="spacer"></span>
+  <div class="links">
+    <a href="/about">关于</a>
+    <a href="/privacy">隐私</a>
+    <a href="/terms">条款</a>
+    <a href="https://github.com/YZYYZZY" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
