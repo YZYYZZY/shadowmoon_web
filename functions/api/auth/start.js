@@ -14,6 +14,16 @@ const CODE_TTL_MS = 15 * 60 * 1000;
 const RESEND_COOLDOWN_MS = 60 * 1000;
 
 export async function onRequestPost({ request, env }) {
+  try {
+    return await handle(request, env);
+  } catch (e) {
+    // 不把原始错误细节吐给前端（可能含表名、SQL 片段），但要留一条可查的日志
+    console.error("auth/start 失败:", e && e.message);
+    return json({ ok: false, error: "服务暂时不可用，请稍后再试" }, 500);
+  }
+}
+
+async function handle(request, env) {
   const body = await readJson(request);
   const email = normalizeEmail(body?.email);
   if (!email) return badRequest("邮箱格式不对");
