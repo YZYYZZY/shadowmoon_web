@@ -1,0 +1,28 @@
+# Shadowmoon 官网 + 账号 API（Cloudflare Pages）
+#
+# 用 Pages Functions：functions/ 目录下的文件自动成为接口，
+# 不需要单独部署 Workers，域名跟官网同一个。
+
+name = "shadowmoon-web"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
+
+# ── 数据库 ──────────────────────────────────────────────
+# 建库：Cloudflare Dashboard → Workers & Pages → D1 → Create
+#       名字填 shadowmoon-auth，建好后把 id 粘到下面
+# 建表：npx wrangler d1 execute shadowmoon-auth --file=migrations/0001_init.sql --remote
+# 建好库后取消下面三行的注释，并把 id 填上
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "shadowmoon-auth"
+# database_id = "PASTE_D1_ID_HERE"
+
+# ── 密钥（不要写在这里，用 wrangler secret 设置）──────────
+#   npx wrangler pages secret put AUTH_SECRET --project-name shadowmoon-web
+#   npx wrangler pages secret put RESEND_API_KEY --project-name shadowmoon-web
+#   npx wrangler pages secret put MAIL_FROM --project-name shadowmoon-web
+#
+# AUTH_SECRET   签 JWT 的密钥，随便一串 32 位以上随机字符
+# RESEND_API_KEY  re_ 开头
+# MAIL_FROM     形如 "Shadowmoon <hi@shadowmoon.studio>"
+#               域名没验证时只能用 "Shadowmoon <onboarding@resend.dev>"
