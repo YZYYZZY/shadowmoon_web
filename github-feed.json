@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06",
+  "note": "人工精选。收录标准：开源或免费、Windows 版、安装过程不捆绑、无强制注册。宁缺毋滥。",
+  "apps": [
+    {
+      "id": "vscodium",
+      "name": "VSCodium",
+      "repo": "VSCodium/vscodium",
+      "summary": "VS Code 的去遥测版本。同样的编辑器，不上报使用数据。",
+      "category": "dev",
+      "asset": "VSCodium-win32-x64-.*\\.zip$",
+      "install": "zip"
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "repo": "obsidianmd/obsidian-releases",
+      "summary": "本地 Markdown 笔记。文件就是 .md，不锁格式。",
+      "category": "note",
+      "asset": ".*\\.exe$",
+      "install": "nsis"
+    },
+    {
+      "id": "powertoys",
+      "name": "PowerToys",
+      "repo": "microsoft/PowerToys",
+      "summary": "微软官方的小工具合集：窗口分区、取色、批量改名、键盘映射。",
+      "category": "system",
+      "asset": "PowerToysUserSetup-.*-x64\\.exe$",
+      "install": "exe"
+    },
+    {
+      "id": "sharex",
+      "name": "ShareX",
+      "repo": "ShareX/ShareX",
+      "summary": "截图、录屏、上传一条龙。功能多到有点吓人，但不打扰。",
+      "category": "media",
+      "asset": "ShareX-.*-setup-x64\\.exe$",
+      "install": "nsis"
+    },
+    {
+      "id": "quicklook",
+      "name": "QuickLook",
+      "repo": "QL-Win/QuickLook",
+      "summary": "空格键预览文件，像 macOS 那样。选中按空格就行。",
+      "category": "file",
+      "asset": "QuickLook-.*\\.msi$",
+      "install": "msi"
+    },
+    {
+      "id": "rufus",
+      "name": "Rufus",
+      "repo": "pbatard/rufus",
+      "summary": "做启动 U 盘。单文件，不用安装。",
+      "category": "system",
+      "asset": "rufus-.*\\.exe$",
+      "install": "portable"
+    },
+    {
+      "id": "obs-studio",
+      "name": "OBS Studio",
+      "repo": "obsproject/obs-studio",
+      "summary": "录屏和直播。开源，没有时长限制和水印。",
+      "category": "media",
+      "asset": "OBS-Studio-.*-Windows-x64-Installer\\.exe$",
+      "install": "nsis"
+    },
+    {
+      "id": "handbrake",
+      "name": "HandBrake",
+      "repo": "HandBrake/HandBrake",
+      "summary": "视频转码。压小体积用的，预设够用。",
+      "category": "media",
+      "asset": "HandBrake-.*-x86_64-Win_GUI\\.exe$",
+      "install": "exe"
+    },
+    {
+      "id": "qbittorrent",
+      "name": "qBittorrent",
+      "repo": "qbittorrent/qBittorrent",
+      "summary": "BT 下载。开源，没有广告和捆绑。",
+      "category": "file",
+      "asset": "qbittorrent_.*_x64_setup\\.exe$",
+      "install": "nsis"
+    },
+    {
+      "id": "mpc-hc",
+      "name": "MPC-HC",
+      "repo": "clsid2/mpc-hc",
+      "summary": "轻量视频播放器。什么格式都能放，不装解码包。",
+      "category": "media",
+      "asset": "MPC-HC\\..*x64\\.exe$",
+      "install": "zip"
+    },
+    {
+      "id": "notepad3",
+      "name": "Notepad3",
+      "repo": "rizonesoft/Notepad3",
+      "summary": "替代记事本。语法高亮、多标签，启动还是秒开。",
+      "category": "dev",
+      "asset": "Notepad3_.*_x64_Setup\\.exe$",
+      "install": "exe"
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "repo": "localsend/localsend",
+      "summary": "局域网传文件。不用账号，手机电脑互通。",
+      "category": "file",
+      "asset": "LocalSend-.*-windows-x86-64\\.exe$",
+      "install": "exe"
+    },
+    {
+      "id": "ventoy",
+      "name": "Ventoy",
+      "repo": "ventoy/Ventoy",
+      "summary": "一个 U 盘装多个系统镜像。拷进去就能启动，不用反复格式化。",
+      "category": "system",
+      "asset": "ventoy-.*-windows\\.zip$",
+      "install": "zip"
+    }
+  ]
+}
