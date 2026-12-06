@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T08:00:00Z",
+  "generatedAt": "2026-12-06T10:20:00Z",
   "apps": {
     "hub": {
       "name": "Hub",
@@ -224,6 +224,34 @@
       "size": 6022601,
       "notes": "**一篇笔记 = 一个 .md 文件**，存在 `文档\\Shadowmoon Note\\`。",
       "publishedAt": "2026-12-06"
+    },
+    "games": {
+      "name": "Games",
+      "fullName": "Shadowmoon Games",
+      "tagline": "扫描本机装了什么，双击就玩",
+      "category": "media",
+      "version": "0.3.0",
+      "repo": "ShadowmoonGames",
+      "releasesUrl": "https://github.com/YZYYZZY/ShadowmoonGames/releases",
+      "published": false,
+      "download": "",
+      "size": 0,
+      "notes": "",
+      "publishedAt": ""
+    },
+    "boost": {
+      "name": "Boost",
+      "fullName": "Shadowmoon Boost",
+      "tagline": "给网络换一条能走通的路",
+      "category": "system",
+      "version": "0.3.0",
+      "repo": "ShadowmoonBoost",
+      "releasesUrl": "https://github.com/YZYYZZY/ShadowmoonBoost/releases",
+      "published": false,
+      "download": "",
+      "size": 0,
+      "notes": "",
+      "publishedAt": ""
     }
   }
 }
