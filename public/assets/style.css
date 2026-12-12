@@ -100,7 +100,8 @@ a { color: inherit; text-decoration: none; }
   height: 56px;
   padding: 0 clamp(20px, 5vw, 64px);
   border-bottom: 1px solid var(--line);
-  background: rgba(9, 9, 11, 0.94);
+  background: rgba(9, 9, 11, 0.96);
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -337,6 +338,11 @@ a { color: inherit; text-decoration: none; }
 .dl .txt p { margin-top: 4px; font-size: 12.5px; color: var(--fg-3); }
 
 /* ============ 页脚 ============ */
+/* 往下滚就收起，往上滚再出来。
+   它 sticky 在顶部，滚动截图时会在每一段里重复出现，
+   半透明压在卡片上——Boost 的图标就是这样被「吃掉」的。 */
+.nav.hide { transform: translateY(-101%); }
+
 .foot {
   margin-top: 40px;
   padding: 32px clamp(20px, 5vw, 64px) 44px;

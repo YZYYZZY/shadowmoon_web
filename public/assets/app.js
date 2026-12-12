@@ -150,3 +150,21 @@ async function run() {
 }
 
 run();
+
+/* 顶栏随滚动收起：向下滚隐藏，向上滚或回到顶部时出现。
+   除了省一屏空间，更实际的原因是——它 sticky 在顶部，
+   任何长截图/滚动截屏都会把它重复画进来，压住下面的内容。 */
+(function navAutoHide() {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  let last = window.scrollY;
+  addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      nav.classList.toggle("hide", y > 180 && y > last + 2);
+      last = y;
+    },
+    { passive: true }
+  );
+})();
