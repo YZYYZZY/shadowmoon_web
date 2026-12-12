@@ -264,6 +264,14 @@
       "size": 6042762,
       "notes": "**给网络换一条能走通的路。**",
       "publishedAt": "2026-12-06"
+    },
+    "snap": {
+      "name": "Shadowmoon Snap",
+      "version": "0.1.0",
+      "published": false,
+      "download": "",
+      "size": 0,
+      "repo": "YZYYZZY/ShadowmoonSnap"
     }
   }
 }

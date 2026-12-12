@@ -14,7 +14,8 @@
 // 展示顺序：Hub 打头（它是入口），其余按「常用程度」排，不按字母
 const ORDER = [
   "hub", "note", "todo", "zip", "store", "photo", "player", "drop",
-  "rename", "downloader", "translater", "node", "tools", "desk", "dock", "island",
+  "rename", "downloader", "translater", "node", "tools", "desk", "dock",
+  "island", "games", "boost", "snap",
 ];
 
 function el(tag, cls, text) {
