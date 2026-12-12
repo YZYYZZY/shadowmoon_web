@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadowmoon · 影月</title>
+<meta name="description" content="十八个小工具，每个只做一件事。">
+<link rel="icon" href="/assets/icons/hub.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/ink.css">
+</head>
+<body class="ink">
+
+<!-- 纸：极淡的纤维噪点，叠在最上层，让所有色块都「有纤维」 -->
+<div class="paper-grain" aria-hidden="true"></div>
+
+<nav class="ink-nav">
+  <a class="mark" href="/ink">
+    <span class="mark-seal">影</span>
+    <span class="mark-text">影月</span>
+  </a>
+  <div class="ink-links">
+    <a href="#apps">册页</a>
+    <a href="#rules">三条</a>
+    <a href="/about">关于</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ── 首屏 ───────────────────────────────────────────── -->
+  <section class="ink-hero">
+    <div class="hero-cloud" aria-hidden="true"></div>
+
+    <p class="hero-kicker hand">影月</p>
+
+    <h1 class="hero-title">
+      <span class="line" style="--d:.1s">十八个小工具</span>
+      <span class="line" style="--d:.28s">每个只做<em>一件事</em></span>
+    </h1>
+
+    <!-- 一条手画的墨线：从浓到淡，有飞白 -->
+    <svg class="ink-stroke" viewBox="0 0 640 26" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="inkFade" x1="0" x2="1">
+          <stop offset="0" stop-color="#1c1a16" stop-opacity=".92"/>
+          <stop offset=".55" stop-color="#1c1a16" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#1c1a16" stop-opacity=".06"/>
+        </linearGradient>
+        <!-- 墨渗进纸纤维：位移滤镜把干净的边缘打毛。
+             没有这一步，线条再粗也还是「矢量线」而不是「墨」。 -->
+        <filter id="bleed" x="-6%" y="-40%" width="112%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.028 0.06"
+                        numOctaves="3" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5"
+                             xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <!-- 三层叠成一支笔：主笔（起笔重）、侧笔（行笔时偏一点）、收笔（越走越轻） -->
+      <path d="M4 15 C 90 6, 150 21, 232 12 S 400 5, 486 14 S 590 19, 636 10"
+            fill="none" stroke="url(#inkFade)" stroke-width="3.6" stroke-linecap="round" filter="url(#bleed)"/>
+      <path d="M6 17.6 C 96 10, 156 23.4, 236 15.2 S 402 9, 488 17.4 S 592 22, 634 14"
+            fill="none" stroke="url(#inkFade)" stroke-width="1.1"
+            stroke-linecap="round" opacity=".4" filter="url(#bleed)"/>
+      <path d="M18 12.4 C 120 5, 200 17, 300 9"
+            fill="none" stroke="#1c1a16" stroke-width="0.5"
+            stroke-linecap="round" opacity=".18"/>
+    </svg>
+
+    <p class="hero-sub">
+      不弹窗、不捆绑、不偷偷改主页。<br>
+      装完就在那儿，用完就能走。文件永远是普通文件，放在你自己的硬盘上。
+    </p>
+
+    <div class="hero-acts">
+      <a class="ink-btn" href="#apps">看看有哪些</a>
+      <a class="ink-btn ghost" href="https://github.com/YZYYZZY" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <!-- 落款：竖排题字 + 印 -->
+    <div class="seal-group" aria-hidden="true">
+      <p class="colophon hand">影月手製</p>
+      <div class="seal-stamp"><span>影月</span></div>
+    </div>
+  </section>
+
+  <!-- ── 册页 ───────────────────────────────────────────── -->
+  <section class="ink-apps" id="apps">
+    <header class="sec-head">
+      <h2 class="hand">十八件</h2>
+      <span class="sec-note">每件只做一件事，散是满天星</span>
+    </header>
+
+    <ol class="scroll-list" id="list"></ol>
+  </section>
+
+  <!-- ── 三条原则 ───────────────────────────────────────── -->
+  <section class="ink-rules" id="rules">
+    <header class="sec-head">
+      <h2 class="hand">三条</h2>
+      <span class="sec-note">比功能更重要的是不做的事</span>
+    </header>
+
+    <div class="rule-grid">
+      <article class="rule">
+        <span class="rule-no">其一</span>
+        <h3>不把你当流量</h3>
+        <p>没有账号体系，没有使用统计，没有「猜你喜欢」。装完就是装完，不会隔三差五在角落里提醒你它还在。</p>
+      </article>
+      <article class="rule">
+        <span class="rule-no">其二</span>
+        <h3>数据是普通文件</h3>
+        <p>笔记是 .md，配置是 .toml，历史是 .db。用任何工具都能打开，卸载应用不会少一个字。</p>
+      </article>
+      <article class="rule">
+        <span class="rule-no">其三</span>
+        <h3>一个应用只做一件事</h3>
+        <p>不做全家桶，不做平台。宁可多装一个应用，也不在一个窗口里塞五个功能。</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ink-foot">
+  <span>© 2026 Shadowmoon Studio</span>
+  <span class="foot-line" aria-hidden="true"></span>
+  <div class="ink-links">
+    <a href="/about">关于</a>
+    <a href="/privacy">隐私</a>
+    <a href="/terms">条款</a>
+    <a href="https://github.com/YZYYZZY" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<!-- 声：默认不加载音频（preload=none），点了才拉 -->
+<button class="sound" id="sound" aria-label="声音">声</button>
+<audio id="bgm" loop preload="none" src="/assets/audio/xinzhi.mp3"></audio>
+
+<script src="/assets/ink.js"></script>
+</body>
+</html>

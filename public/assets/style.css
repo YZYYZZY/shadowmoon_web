@@ -511,3 +511,131 @@ a { color: inherit; text-decoration: none; }
 }
 .app:hover .app-dl { opacity: 1; }
 .app-dl:hover { color: var(--gold); background: var(--gold-ghost); }
+
+/* ============================================================================
+ * 水墨层（融进深色金线体系，不换配色）
+ * ----------------------------------------------------------------------------
+ * 2026-12-04 的判断是「墨就是黑，近黑底上看不见 → 必须开纸色主题」。
+ * 这话只对了一半：看不见的是**浓墨**，看得见的是**淡墨**——
+ * 月光下的雾、纸背透出的烟，本来就是浅的。
+ *
+ * 所以这一层只做三件事，全部不改色：
+ *   ① 底上有烟（几团极淡的白墨晕，替代死板的纯黑）
+ *   ② 面上有纤维（细噪点，mix-blend-mode 叠在暗部）
+ *   ③ 线有出锋（分隔线不再一刀切断，而是渐隐）
+ * 金色一枚也没动。
+ * ========================================================================= */
+
+/* ① 墨晕：三团不等大的烟，慢速漂移，像夜色里的云过月 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 22% 12%, rgba(232, 228, 218, 0.085), transparent 74%),
+    radial-gradient(closest-side at 82% 30%, rgba(232, 228, 218, 0.05), transparent 72%),
+    radial-gradient(closest-side at 46% 92%, rgba(243, 195, 74, 0.04), transparent 76%);
+  filter: blur(52px);
+  animation: inkDrift 38s ease-in-out infinite alternate;
+}
+
+@keyframes inkDrift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-18px, 12px, 0) scale(1.045); }
+}
+
+/* ② 纤维：压在暗部，只在亮处隐约可见 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 内容必须在纹理之上 */
+.nav, .hero, .section, .foot, .page-head, .prose { position: relative; z-index: 2; }
+
+/* ③ 出锋：标题下的分隔线，右端渐隐，像一笔写到没墨 */
+.hero h1 {
+  border-bottom: 0;
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.hero h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(243, 195, 74, 0.55) 0%,
+    rgba(232, 228, 218, 0.16) 46%,
+    rgba(232, 228, 218, 0.04) 76%,
+    transparent 100%
+  );
+}
+
+/* 落款印：朱砂在深底上反而比纸上更醒目，所以做小一点 */
+.hero-seal {
+  position: absolute;
+  right: 0;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: sealIn 1s cubic-bezier(.3, 1.3, .5, 1) 0.9s forwards;
+  z-index: 3;
+}
+
+.hero-seal b {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(232, 228, 218, 0.62);
+}
+
+.hero-seal i {
+  width: 52px;
+  height: 52px;
+  /* 同样的朱砂，在深底上要抬亮两档——纸上的印泥色到夜里会变成褐色 */
+  border: 1.5px solid rgba(206, 74, 58, 0.9);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: rgba(226, 96, 78, 0.95);
+  background: rgba(206, 74, 58, 0.1);
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 0 1px rgba(166, 58, 46, 0.16);
+}
+
+@keyframes sealIn {
+  from { opacity: 0; transform: translateY(10px) scale(1.24) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .hero-seal { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .hero-seal { animation: none; opacity: 1; }
+}
