@@ -34,13 +34,7 @@ function card(id, app) {
   a.rel = "noopener";
 
   const ic = el("div", "ic");
-  const img = document.createElement("img");
-  img.src = `assets/icons/${id}.svg`;
-  img.alt = "";
-  img.loading = "lazy";
-  img.width = 26;
-  img.height = 26;
-  ic.append(img);
+  void mountIcon(ic, id);
 
   const txt = el("div", "txt");
   const t = el("div", "t");
@@ -54,6 +48,59 @@ function card(id, app) {
   txt.append(t, d);
   a.append(ic, txt);
   return a;
+}
+
+/**
+ * 图标统一化。
+ *
+ * 18 个图标里的光学校正系数各不相同（scale 从 0.88 到 1.06，差 20%），
+ * 那是按「墨量」调的，在大图上是对的，缩到 26px 就变成肉眼可见的大小不齐。
+ *
+ * 这里改成运行时读取 SVG、算出它真实的内容包围盒，再统一缩放到 72×72 居中。
+ * 用 img 做不到——跨文档拿不到内部几何；用 inline SVG 才能测 getBBox。
+ * 好处是以后加新图标不用手动校尺寸，它自己会归位。
+ */
+const ICON_BOX = 72;   // 96 画布下的安全区，四周留 12
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+async function mountIcon(ic, id) {
+  try {
+    const res = await fetch(`assets/icons/${id}.svg`, { cache: "force-cache" });
+    if (!res.ok) throw new Error(String(res.status));
+    ic.innerHTML = await res.text();
+
+    const svg = ic.querySelector("svg");
+    if (!svg) throw new Error("not an svg");
+
+    svg.removeAttribute("width");
+    svg.removeAttribute("height");
+    if (!svg.getAttribute("viewBox")) svg.setAttribute("viewBox", "0 0 96 96");
+    svg.setAttribute("aria-hidden", "true");
+
+    const g = svg.querySelector("g");
+    if (!g) return;
+
+    // 包一层再测：getBBox 不含元素自身的 transform，
+    // 但包含子元素的——所以必须测外层包装，才能拿到 rotate 之后的范围
+    const wrap = document.createElementNS(SVG_NS, "g");
+    svg.appendChild(wrap);
+    wrap.appendChild(g);
+
+    void ic.getBoundingClientRect(); // 强制布局，否则 getBBox 可能全 0
+    const bb = wrap.getBBox();
+    if (!bb.width || !bb.height) return;
+
+    const k = ICON_BOX / Math.max(bb.width, bb.height);
+    const cx = bb.x + bb.width / 2;
+    const cy = bb.y + bb.height / 2;
+    wrap.setAttribute(
+      "transform",
+      `translate(48 48) scale(${k.toFixed(4)}) translate(${(-cx).toFixed(3)} ${(-cy).toFixed(3)})`
+    );
+  } catch {
+    // 拿不到就留空位：宁可什么都没有，也不要一个破图图标
+    ic.classList.add("ic-empty");
+  }
 }
 
 async function run() {

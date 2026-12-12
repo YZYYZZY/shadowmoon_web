@@ -440,3 +440,9 @@ a { color: inherit; text-decoration: none; }
   color: var(--fg-3);
   line-height: 1.7;
 }
+
+/* 图标拿不到时留一个淡位，不要破图标记 */
+.app .ic.ic-empty { opacity: 0.18; }
+
+/* inline SVG 撑满容器，尺寸由容器决定 */
+.app .ic svg { width: 100%; height: 100%; display: block; overflow: visible; }
