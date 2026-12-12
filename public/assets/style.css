@@ -534,10 +534,10 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 22% 12%, rgba(232, 228, 218, 0.085), transparent 74%),
-    radial-gradient(closest-side at 82% 30%, rgba(232, 228, 218, 0.05), transparent 72%),
-    radial-gradient(closest-side at 46% 92%, rgba(243, 195, 74, 0.04), transparent 76%);
-  filter: blur(52px);
+    radial-gradient(closest-side at 24% 8%, rgba(232, 228, 218, 0.19), transparent 66%),
+    radial-gradient(closest-side at 78% 26%, rgba(232, 228, 218, 0.12), transparent 64%),
+    radial-gradient(closest-side at 40% 88%, rgba(243, 195, 74, 0.075), transparent 68%);
+  filter: blur(34px);
   animation: inkDrift 38s ease-in-out infinite alternate;
 }
 
@@ -558,8 +558,34 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+
 /* 内容必须在纹理之上 */
 .nav, .hero, .section, .foot, .page-head, .prose { position: relative; z-index: 2; }
+
+/* ③ 淡墨的「月」：压在右上。
+   试过用 SVG 画笔触——粗线 + 湍流位移 + 模糊，出来是一团糊烟，不像墨。
+   汉字自己带骨力，比模仿笔触可靠得多。 */
+/* 「月」压在标题背后：字是墨，标题是写在墨上的字。
+   放在右边会被读成「背景装饰」；压在文字下层才有「墨压字」的层次。
+   z-index 低于 .hero 内容（内容在 z-index 2），所以标题永远在墨之上，不影响辨认。 */
+.ink-moon {
+  position: absolute;
+  top: -6%;
+  left: 30%;
+  z-index: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(300px, 36vw, 560px);
+  line-height: 1;
+  color: rgba(232, 228, 218, 0.07);
+  filter: blur(2px);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 1000px) {
+  .ink-moon { font-size: clamp(200px, 46vw, 340px); left: 30%; top: -12%; opacity: 0.75; }
+}
 
 /* ③ 出锋：标题下的分隔线，右端渐隐，像一笔写到没墨 */
 .hero h1 {
