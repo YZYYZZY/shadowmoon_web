@@ -38,22 +38,30 @@
   overflow: hidden;
 }
 
-/* 跟随鼠标的光晕。很淡，只在深色底上刚好能感觉到 */
+/* 光晕：整屏的底光 + 跟在鼠标后的亮斑。
+   原来是 absolute + 420×320 的渐变，只能照亮鼠标附近一小块，
+   看起来像「页面上有个黄斑」。改成 fixed 铺满视口，两层叠：
+   底层是固定的斜向底光（给整页氛围），上层跟鼠标（给交互响应）。 */
 .ap-hero-deco {
-  position: absolute;
-  inset: -40% -10% auto -10%;
-  height: 620px;
-  pointer-events: none;
-  background: radial-gradient(
-    420px 320px at var(--mx, 50%) var(--my, 30%),
-    rgba(243, 195, 74, 0.11),
-    transparent 70%
-  );
-  transition: background 0.4s linear;
+  position: fixed;
+  inset: 0;
+  height: auto;
   z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 820px at var(--mx, 62%) var(--my, 18%),
+      rgba(243, 195, 74, 0.13), transparent 66%),
+    radial-gradient(1600px 1100px at 88% -10%,
+      rgba(243, 195, 74, 0.055), transparent 70%),
+    radial-gradient(900px 700px at 8% 110%,
+      rgba(232, 228, 218, 0.035), transparent 72%);
+  transition: background 0.5s linear;
 }
 
-.ap-hero-text { position: relative; z-index: 1; }
+.ap-hero-text { position: relative; z-index: 2; }
+
+/* 光晕是 fixed 的，所以整个 main 都要抬到它之上 */
+.app-page main { position: relative; z-index: 1; }
 
 .ap-role {
   font-family: var(--font-mono);
