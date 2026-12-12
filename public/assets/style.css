@@ -4,6 +4,53 @@
  * 不要星空、不要视差、不要滚动动画——产品本身是克制的，官网也该是。
  */
 
+/* 辑宋（Editum Serif）：中文思源宋体骨架 + 拉丁 Bodoni Didone 高对比衬线。
+ *
+ * 为什么要自托管：`"Songti SC"` 在 Windows 上会掉到 SimSun——那是最难看的宋体，
+ * 粗笔堆在一起、字面发闷。掩体上的大标题一旦掉到 SimSun，气质全无。
+ *
+ * 原字体 14 MB/字重，这里按全站实际用字（918 个字符）子集化成了 148 KB。
+ * 授权 SIL OFL 1.1，可商用、可再分发。
+ */
+@font-face {
+  font-family: "Editum Serif";
+  src: url("fonts/editum-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Editum Serif";
+  src: url("fonts/editum-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 行楷（XingKai Italic Mix）：中文行楷 + 拉丁斜体，同一只手写的两种语言。
+ * 只用在极少的地方——它是「情绪字体」，用多了整页会变成海报。
+ * 子集化后 253 KB，同样 SIL OFL 1.1。
+ */
+@font-face {
+  font-family: "XingKai Hand";
+  src: url("fonts/xingkai-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.prose .hand,
+p.hand {
+  font-family: "XingKai Hand", "Kaiti SC", "KaiTi", cursive;
+  /* 手写体要够大才像「题记」。压在正文尺寸里，会像是排版出错 */
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.55;
+  color: var(--gold);
+  letter-spacing: 0.01em;
+  margin: 26px 0 38px;
+}
+
 :root {
   --bg: #09090b;
   --bg-deep: #050505;
@@ -19,7 +66,7 @@
   --gold-line: rgba(243, 195, 74, 0.34);
   --gold-ghost: rgba(243, 195, 74, 0.09);
   --r: 6px;
-  --font-serif: "Playfair Display", "Songti SC", serif;
+  --font-serif: "Editum Serif", "Playfair Display", "Songti SC", serif;
   --font-sans: "MiSans", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
   --ease: cubic-bezier(0.2, 0, 0, 1);
