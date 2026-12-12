@@ -27,11 +27,11 @@ function el(tag, cls, text) {
 function card(id, app) {
   const ready = app.published === true && !!app.download;
 
-  const a = el("a", ready ? "app" : "app pending");
-  a.href = ready ? app.download : (app.releasesUrl || "#");
+  // 卡片整体进介绍页，不再直接触发下载——
+  // 「点开看看这是什么」和「我现在就要装」是两个意图，不该挤在同一次点击里
+  const a = el("a", "app");
+  a.href = `/app?id=${id}`;
   a.title = app.fullName || app.name;
-  if (!ready) a.target = "_blank";
-  a.rel = "noopener";
 
   const ic = el("div", "ic");
   void mountIcon(ic, id);
@@ -47,6 +47,20 @@ function card(id, app) {
 
   txt.append(t, d);
   a.append(ic, txt);
+
+  if (ready) {
+    const dl = el("span", "app-dl");
+    dl.title = "直接下载";
+    dl.innerHTML =
+      '<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2">' +
+      '<path d="M6 1.5v6M3.4 5l2.6 2.6L8.6 5M2 9.5h8"/></svg>';
+    dl.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      location.href = app.download;
+    });
+    a.append(dl);
+  }
   return a;
 }
 

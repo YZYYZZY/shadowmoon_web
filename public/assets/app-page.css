@@ -1,0 +1,340 @@
+/* ============================================================================
+ * 应用介绍页
+ * ----------------------------------------------------------------------------
+ * 与首页同一套色/字/圆角，但比首页浓一些——首页是目录，这里是正文。
+ *
+ * 动效原则：只在「解释结构」的地方用（进场说明层级、视差说明截图是窗口），
+ * 不做无意义的炫技。数字和文字都慢（600–900ms），快动画会让人以为界面在抖。
+ * ========================================================================= */
+
+.app-page {
+  --ap-max: 1080px;
+  --ap-wide: 1240px;
+}
+
+/* ---------- 版心 ---------- */
+
+.ap-hero,
+.ap-shot-wrap,
+.ap-lead,
+.ap-points,
+.ap-body,
+.ap-next {
+  max-width: var(--ap-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.ap-shot-wrap { max-width: var(--ap-wide); }
+
+/* ---------- Hero ---------- */
+
+.ap-hero {
+  position: relative;
+  padding-top: 96px;
+  padding-bottom: 26px;
+  overflow: hidden;
+}
+
+/* 跟随鼠标的光晕。很淡，只在深色底上刚好能感觉到 */
+.ap-hero-deco {
+  position: absolute;
+  inset: -40% -10% auto -10%;
+  height: 620px;
+  pointer-events: none;
+  background: radial-gradient(
+    420px 320px at var(--mx, 50%) var(--my, 30%),
+    rgba(243, 195, 74, 0.11),
+    transparent 70%
+  );
+  transition: background 0.4s linear;
+  z-index: 0;
+}
+
+.ap-hero-text { position: relative; z-index: 1; }
+
+.ap-role {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: ap-rise 0.7s var(--ease) 0.05s forwards;
+}
+
+.ap-hero h1 {
+  margin: 10px 0 0;
+  font-size: clamp(36px, 5.2vw, 62px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  opacity: 0;
+  animation: ap-rise 0.8s var(--ease) 0.12s forwards;
+}
+
+.ap-tag {
+  margin: 14px 0 0;
+  max-width: 40ch;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.6;
+  color: var(--fg-2);
+  opacity: 0;
+  animation: ap-rise 0.8s var(--ease) 0.2s forwards;
+}
+
+.ap-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--fg-3);
+  opacity: 0;
+  animation: ap-rise 0.8s var(--ease) 0.28s forwards;
+}
+
+.ap-ver {
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  color: var(--fg-2);
+}
+
+.ap-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+  opacity: 0;
+  animation: ap-rise 0.8s var(--ease) 0.36s forwards;
+}
+
+@keyframes ap-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 截图 ---------- */
+
+.ap-shot-wrap {
+  perspective: 1400px;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+
+.ap-shot {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow:
+    0 40px 120px -30px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+  /* 首屏不依赖 IntersectionObserver：打开就该看见。
+     无头浏览器/某些内嵌 WebView 里 IO 不触发，会留下一整块透明占位。 */
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  will-change: transform;
+}
+
+.ap-shot.in {
+  opacity: 1;
+  transform: none;
+}
+
+.ap-shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  background: #0b0b0d;
+}
+
+.ap-shot-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ap-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ratio, 1440 / 900);
+  /* 截图底部常有大片纯色空白，裁掉一部分才不会显得空 */
+  max-height: 620px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ---------- 导语 ---------- */
+
+.ap-lead {
+  padding-top: 54px;
+  padding-bottom: 10px;
+}
+
+.ap-lead p {
+  font-size: clamp(19px, 2.1vw, 25px);
+  line-height: 1.65;
+  font-weight: 300;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+}
+
+.ap-lead p::first-letter { color: var(--gold); }
+
+/* ---------- 三个要点 ---------- */
+
+.ap-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 48px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ap-point {
+  padding: 26px 24px;
+  background: var(--surface);
+  transition: background 0.4s var(--ease);
+}
+
+.ap-point:hover { background: var(--surface-2); }
+
+.ap-point h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.ap-point p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--fg-3);
+}
+
+.ap-point:hover h3 { color: var(--gold); }
+.ap-point h3 { transition: color 0.3s var(--ease); }
+
+/* ---------- 正文 ---------- */
+
+.ap-body { padding-top: 64px; }
+
+.ap-sec {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ap-sec h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  line-height: 1.6;
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+.ap-sec .ap-ps p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--fg-2);
+}
+
+.ap-sec .ap-ps p:last-child { margin-bottom: 0; }
+
+/* ---------- 下一个 ---------- */
+
+.ap-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 60px;
+  margin-bottom: 80px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.ap-next a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fg-2);
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+.ap-next a:hover { color: var(--fg); }
+.ap-next .ap-next-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--fg-3);
+}
+.ap-next .ap-next-name { font-size: 17px; }
+.ap-next img { width: 26px; height: 26px; opacity: 0.8; }
+.ap-next .ap-next-right { text-align: right; }
+.ap-next .ap-next-right a { justify-content: flex-end; }
+
+/* ---------- 进场 ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 860px) {
+  .ap-hero { padding-top: 72px; }
+  .ap-points { grid-template-columns: 1fr; }
+  .ap-sec { grid-template-columns: 1fr; gap: 12px; padding: 26px 0; }
+  .ap-sec h2 { position: static; }
+  .ap-next { flex-direction: column; align-items: flex-start; }
+  .ap-next .ap-next-right { text-align: left; }
+  .ap-next .ap-next-right a { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-role, .ap-hero h1, .ap-tag, .ap-meta, .ap-acts { animation: none; opacity: 1; }
+  .ap-shot, .reveal { transition: none; opacity: 1; transform: none; }
+  .ap-hero-deco { display: none; }
+}
+
+/* 截图底部渐隐：应用界面下半部分常是空的（真实界面就是这样），
+   硬切的边缘会像「图片被裁坏了」。淡出到页面底色，看起来像自然收尾。 */
+.ap-shot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--bg) 92%);
+  pointer-events: none;
+}
