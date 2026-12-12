@@ -565,26 +565,39 @@ body::after {
 /* ③ 淡墨的「月」：压在右上。
    试过用 SVG 画笔触——粗线 + 湍流位移 + 模糊，出来是一团糊烟，不像墨。
    汉字自己带骨力，比模仿笔触可靠得多。 */
-/* 「月」压在标题背后：字是墨，标题是写在墨上的字。
-   放在右边会被读成「背景装饰」；压在文字下层才有「墨压字」的层次。
-   z-index 低于 .hero 内容（内容在 z-index 2），所以标题永远在墨之上，不影响辨认。 */
-.ink-moon {
+
+/* ③ 墨晕：一片不规则的水墨，压在标题右后方。
+   不用字（那会变成「背景里有个大字」），也不用笔触（粗细调不准就是污渍），
+   只用「一滩墨在水里化开」的形状——它是背景的呼吸，不是图案。 */
+.ink-blot {
   position: absolute;
-  top: -6%;
-  left: 30%;
+  top: 6%;
+  left: 34%;
   z-index: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(300px, 36vw, 560px);
-  line-height: 1;
-  color: rgba(232, 228, 218, 0.07);
-  filter: blur(2px);
+  width: min(760px, 56%);
+  aspect-ratio: 1.5;
   pointer-events: none;
-  user-select: none;
-  letter-spacing: 0;
+  /* 四个角的圆角各不相同，形状才不像一个圆 */
+  border-radius: 46% 54% 62% 38% / 40% 48% 52% 60%;
+  background:
+    radial-gradient(circle at 42% 46%, rgba(232, 228, 218, 0.115), rgba(232, 228, 218, 0.05) 46%, transparent 72%),
+    radial-gradient(circle at 64% 58%, rgba(232, 228, 218, 0.06), transparent 62%);
+  filter: blur(26px);
+  transform: rotate(-8deg);
+  animation: blotBreath 18s ease-in-out infinite alternate;
+}
+
+@keyframes blotBreath {
+  from { transform: rotate(-8deg) scale(1); opacity: .85; }
+  to { transform: rotate(-6deg) scale(1.035); opacity: 1; }
 }
 
 @media (max-width: 1000px) {
-  .ink-moon { font-size: clamp(200px, 46vw, 340px); left: 30%; top: -12%; opacity: 0.75; }
+  .ink-blot { width: 76%; left: 22%; top: 2%; filter: blur(20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-blot { animation: none; }
 }
 
 /* ③ 出锋：标题下的分隔线，右端渐隐，像一笔写到没墨 */
