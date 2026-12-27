@@ -268,10 +268,12 @@
     "snap": {
       "name": "Shadowmoon Snap",
       "version": "0.1.0",
-      "published": false,
-      "download": "",
-      "size": 0,
-      "repo": "YZYYZZY/ShadowmoonSnap"
+      "published": true,
+      "download": "https://github.com/YZYYZZY/ShadowmoonSnap/releases/download/v0.1.0/Shadowmoon-Snap_0.1.0_x64-setup.exe",
+      "size": 6833873,
+      "repo": "YZYYZZY/ShadowmoonSnap",
+      "publishedAt": "2026-12-27",
+      "notes": "Shadowmoon Snap 首个预览版（v0.1.0）"
     }
   }
 }
