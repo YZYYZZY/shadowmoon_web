@@ -256,14 +256,14 @@
       "fullName": "Shadowmoon Boost",
       "tagline": "给网络换一条能走通的路",
       "category": "system",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "repo": "ShadowmoonBoost",
       "releasesUrl": "https://github.com/YZYYZZY/ShadowmoonBoost/releases",
       "published": true,
-      "download": "https://github.com/YZYYZZY/ShadowmoonBoost/releases/download/v0.3.0/Shadowmoon-Boost_0.3.0_x64-setup.exe",
-      "size": 6042762,
-      "notes": "**给网络换一条能走通的路。**",
-      "publishedAt": "2026-12-06"
+      "download": "https://github.com/YZYYZZY/ShadowmoonBoost/releases/download/v0.3.1/Shadowmoon-Boost_0.3.1_x64-setup.exe",
+      "size": 6041791,
+      "notes": "v0.3.1：修复窗口拖动，统一顶栏偏好按钮样式",
+      "publishedAt": "2026-12-31"
     },
     "snap": {
       "name": "Shadowmoon Snap",
