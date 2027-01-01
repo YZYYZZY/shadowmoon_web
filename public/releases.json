@@ -267,13 +267,13 @@
     },
     "snap": {
       "name": "Shadowmoon Snap",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "published": true,
-      "download": "https://github.com/YZYYZZY/ShadowmoonSnap/releases/download/v0.3.2/Shadowmoon-Snap_0.3.2_x64-setup.exe",
-      "size": 6950237,
+      "download": "https://github.com/YZYYZZY/ShadowmoonSnap/releases/download/v0.3.3/Shadowmoon-Snap_0.3.3_x64-setup.exe",
+      "size": 6971279,
       "repo": "YZYYZZY/ShadowmoonSnap",
       "publishedAt": "2027-01-01",
-      "notes": "v0.3.2：新增离线二维码识别与一键复制（本地解码零上传，支持中文/反色码与小码兜底）"
+      "notes": "v0.3.3：新增本地图片拼接与长图分割（横向/纵向拼接、等分/定高切条、缩略预览、整组导出防覆盖）"
     }
   }
 }
