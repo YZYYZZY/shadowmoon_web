@@ -267,13 +267,13 @@
     },
     "snap": {
       "name": "Shadowmoon Snap",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "published": true,
-      "download": "https://github.com/YZYYZZY/ShadowmoonSnap/releases/download/v0.2.0/Shadowmoon-Snap_0.2.0_x64-setup.exe",
-      "size": 6883321,
+      "download": "https://github.com/YZYYZZY/ShadowmoonSnap/releases/download/v0.3.0/Shadowmoon-Snap_0.3.0_x64-setup.exe",
+      "size": 6907676,
       "repo": "YZYYZZY/ShadowmoonSnap",
       "publishedAt": "2027-01-01",
-      "notes": "v0.2.0：全屏多屏框选与窗口识别、贴图钉屏、本地离线 OCR、延时截图与全局快捷键 Ctrl+Alt+A，修复复制图片权限"
+      "notes": "v0.3.0：新增滚动长截图（自动/手动滚轮重叠拼接、实时预览、到底自停、结果回填工作台）"
     }
   }
 }
